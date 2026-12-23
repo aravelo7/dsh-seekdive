@@ -1,0 +1,6 @@
+- insert:
+    - id: seekdive-companion
+      name: dsh-seekdive-companion
+      config:
+        policy: ask
+        tools: []

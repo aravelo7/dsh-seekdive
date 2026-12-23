@@ -1,0 +1,21 @@
+{
+  "name": "dsh-seekdive-companion",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": { ".": "./lib/index.js", "./client": "./lib/client.js", "./package.json": "./package.json" },
+  "description": "Take over a DSH computer-use session and require a fresh window observation before continuing.",
+  "keywords": ["dsh", "cordis", "computer-use", "human-in-the-loop", "windows"],
+  "files": ["lib", "cordis.patch.yml", "README.md", "README.zh-CN.md", "DEMO.md", "LICENSE"],
+  "engines": { "dsh": "0.3.0-rc.3" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-client-ui-session", "@deepseek-ai/dsh-client-ui-layout"]
+    }
+  },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "devDependencies": { "@deepseek-ai/dsh": "0.3.0-rc.3", "esbuild": "0.28.2" }
+}
